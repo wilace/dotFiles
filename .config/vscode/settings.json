@@ -1,0 +1,120 @@
+{
+  "$comment": "エディタ設定",
+    "editor.fontSize": 18,
+    "terminal.integrated.fontSize": 14,
+    "editor.fontFamily": "'0xProto Nerd Font', 'IBM Plex Sans JP'",
+    "workbench.colorTheme": "Catppuccin Latte",
+    "workbench.iconTheme": "catppuccin-latte",
+
+    "window.menuBarVisibility": "compact",
+    "workbench.sideBar.location": "right",
+    "workbench.navigationControl.enabled": false,
+    "workbench.layoutControl.enabled": false,
+    "workbench.startupEditor": "none",
+    "editor.wordWrap": "wordWrapColumn",
+    "editor.minimap.enabled": false,
+    "editor.largeFileOptimizations": true,
+    "editor.maxTokenizationLineLength": 5000,
+    "chat.disableAIFeatures": true,
+
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+
+    // スクロール中も「今どのクラス/関数の中にいるか」をヘッダに固定表示
+    "editor.stickyScroll.enabled": true,
+    "editor.stickyScroll.maxLineCount": 5,
+
+    // ブラケットの対応を色分け＋ガイドライン表示
+    "editor.bracketPairColorization.enabled": true,
+    "editor.guides.bracketPairs": "active",
+
+    "editor.rulers": [80, 120],
+    "editor.hover.delay": 300,
+
+
+  "$comment": "Clangd 本体の設定",
+    "clangd.arguments": [
+        "--enable-config",
+        "--clang-tidy",
+        "--completion-style=detailed",
+        "--header-insertion-decorators",
+        "--header-insertion=iwyu",
+        "--pch-storage=memory",
+        "--background-index",
+        "--background-index-priority=normal",
+        "--log=error",
+        "--offset-encoding=utf-16",
+        "--pretty",
+        "--limit-results=500",
+        "--all-scopes-completion",
+        "--ranking-model=decision_forest",
+        "--function-arg-placeholders=false"
+    ],
+    "clangd.path": "~/.config/Code/User/globalStorage/llvm-vs-code-extensions.vscode-clangd/install/21.1.0/clangd_21.1.0/bin/clangd",
+    "clangd.compilationDatabasePath": "build",
+    "clangd.checkUpdates": true,
+    "clangd.onConfigChanged": "restart",
+    "editor.semanticHighlighting.enabled": true,
+    "clang-format.detectStyle": false,
+    "files.associations": {
+        ".clang-tidy": "yaml"
+    },
+
+
+  "$comment": "Inlay Hints（型ヒント）",
+    "editor.inlayHints.enabled": "on",
+    "editor.inlayHints.parameterNames.enabled": "literals",
+    "editor.inlayHints.parameterTypes.enabled": true,
+    "editor.inlayHints.variableTypes.enabled": true,
+    "editor.inlayHints.propertyDeclarationTypes.enabled": true,
+    "editor.inlayHints.functionLikeReturnTypes.enabled": true,
+
+
+  "$comment": "C/C++ 拡張は無効化（clangd と競合するため）",
+    "C_Cpp.intelliSenseEngine": "disabled",
+
+
+  "$comment": "フォーマッタ（clang-format）の設定",
+    "editor.formatOnSave": true,
+    "[cpp]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+        "editor.formatOnType": false,
+        "editor.formatOnPaste": true
+    },
+
+
+  "$comment": "build/の中の中間ファイル読み込みを避ける",
+    "files.exclude": {
+        "**/build/**": true,
+        "**/.cache/**": true,
+        "**/out/**": true,
+        "**/.git": true
+    },
+
+    "files.watcherExclude": {
+        "**/build/**": true,
+        "**/.cache/**": true,
+        "**/out/**": true,
+        "**/.git/objects/**": true,
+        "**/.git/subtree-cache/**": true
+    },
+    "search.exclude": {
+        "**/build/**": true,
+        "**/.cache/**": true,
+        "**/out/**": true
+    },
+
+
+  "$comment": "デバッグ",
+    // デバッグ中に変数の値をコード行にインライン表示
+    "debug.inlineValues": "auto",
+    // ブレークポイントをどのファイにも設定可能にする
+    "debug.allowBreakpointsEverywhere": true,
+
+
+  "$comment": "シェルスクリプトのフォーマット設定",
+    "[shellscript]": {
+        "editor.tabSize": 2
+    }
+}
